@@ -1,0 +1,143 @@
+# ============================================================
+# AEGIS-FORECAST — MITRE ATT&CK Mapping Reference
+# ============================================================
+#
+# This file documents the explicit mapping between abstract attack
+# stages used by the forecasting system and MITRE ATT&CK techniques.
+#
+# Every entry includes:
+#   - stage:                abstract stage label
+#   - technique_id:         ATT&CK technique identifier
+#   - technique_name:       human-readable name
+#   - tactic:               ATT&CK tactic (parent category)
+#   - observable_indicators: network-level observables
+#   - mapping_confidence:   how reliably network flows map to this
+#   - source_reference:     justification
+#
+# ⚠  Mappings are approximate.  Network flow data alone cannot
+#    definitively identify an ATT&CK technique — only suggest it.
+# ============================================================
+
+mappings:
+
+  - stage: RECONNAISSANCE
+    technique_id: T1595
+    technique_name: Active Scanning
+    tactic: Reconnaissance
+    observable_indicators:
+      - Port scanning (many ports, few packets per port)
+      - Host sweeping (many destinations from one source)
+      - Low-volume probes to uncommon ports
+    mapping_confidence: 0.80
+    source_reference: "Port scan / host sweep patterns in network flows"
+
+  - stage: RECONNAISSANCE
+    technique_id: T1592
+    technique_name: Gather Victim Host Information
+    tactic: Reconnaissance
+    observable_indicators:
+      - DNS enumeration
+      - WHOIS lookups
+      - Banner grabbing connections
+    mapping_confidence: 0.50
+    source_reference: "Passive enumeration — harder to detect from flows alone"
+
+  - stage: INITIAL_ACCESS
+    technique_id: T1190
+    technique_name: Exploit Public-Facing Application
+    tactic: Initial Access
+    observable_indicators:
+      - Anomalous request sizes to web/application ports
+      - Connection to known-vulnerable service ports
+      - Unusual source-destination pair to DMZ hosts
+    mapping_confidence: 0.55
+    source_reference: "Exploit attempts may not be distinguishable from normal HTTP"
+
+  - stage: EXECUTION
+    technique_id: T1059
+    technique_name: Command and Scripting Interpreter
+    tactic: Execution
+    observable_indicators:
+      - Outbound connections immediately after inbound exploit
+      - Shellcode-like payload sizes
+      - Connection to uncommon external IPs post-compromise
+    mapping_confidence: 0.50
+    source_reference: "Execution-phase detection from flows requires temporal context"
+
+  - stage: PERSISTENCE
+    technique_id: T1505
+    technique_name: Server Software Component
+    tactic: Persistence
+    observable_indicators:
+      - Recurring low-volume outbound connections
+      - Periodic beaconing to fixed IPs
+      - New listening ports on compromised hosts
+    mapping_confidence: 0.60
+    source_reference: "Backdoor/webshell persistence detected via beaconing"
+
+  - stage: DISCOVERY
+    technique_id: T1046
+    technique_name: Network Service Discovery
+    tactic: Discovery
+    observable_indicators:
+      - Internal port scanning after initial access
+      - LDAP/AD queries from non-standard sources
+      - SMB enumeration of internal shares
+    mapping_confidence: 0.70
+    source_reference: "Internal scanning patterns differ from external recon"
+
+  - stage: LATERAL_MOVEMENT
+    technique_id: T1210
+    technique_name: Exploitation of Remote Services
+    tactic: Lateral Movement
+    observable_indicators:
+      - New internal host-to-host connections
+      - SMB/WinRM/SSH from compromised hosts
+      - Unusual authentication patterns between servers
+    mapping_confidence: 0.65
+    source_reference: "Lateral movement produces new internal communication edges"
+
+  - stage: COMMAND_AND_CONTROL
+    technique_id: T1071
+    technique_name: Application Layer Protocol
+    tactic: Command and Control
+    observable_indicators:
+      - Regular periodic connections to external IPs
+      - DNS tunnelling patterns
+      - HTTP/HTTPS beaconing with fixed intervals
+      - Unusual user-agent or TLS fingerprints
+    mapping_confidence: 0.75
+    source_reference: "C2 beaconing is one of the most detectable flow patterns"
+
+  - stage: COLLECTION
+    technique_id: T1005
+    technique_name: Data from Local System
+    tactic: Collection
+    observable_indicators:
+      - Large internal data transfers
+      - Unusual volumes to staging hosts
+      - Spikes in read traffic on file servers
+    mapping_confidence: 0.45
+    source_reference: "Collection is hard to distinguish from normal data access"
+
+  - stage: EXFILTRATION
+    technique_id: T1041
+    technique_name: Exfiltration Over C2 Channel
+    tactic: Exfiltration
+    observable_indicators:
+      - Large outbound data transfers to known-C2 IPs
+      - DNS/ICMP tunnels with high data volume
+      - Encrypted uploads to uncommon destinations
+    mapping_confidence: 0.60
+    source_reference: "Unusual outbound volume to rare destinations"
+
+  - stage: IMPACT
+    technique_id: T1498
+    technique_name: Network Denial of Service
+    tactic: Impact
+    observable_indicators:
+      - Extreme packet/byte rates to single target
+      - SYN floods, UDP floods
+      - Service unavailability correlating with traffic spike
+    mapping_confidence: 0.85
+    source_reference: "DoS is highly visible in flow statistics"

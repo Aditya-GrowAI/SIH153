@@ -1,0 +1,50 @@
+# ============================================================
+# AEGIS-FORECAST — Evaluation Configuration
+# ============================================================
+
+metrics:
+  classification:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - macro_f1
+    - weighted_f1
+    - roc_auc
+    - pr_auc
+    - confusion_matrix
+
+  forecasting:
+    - next_state_accuracy
+    - top_k_accuracy
+    - multi_step_accuracy
+    - mean_lead_time
+    - median_lead_time
+    - p90_lead_time
+
+  calibration:
+    - expected_calibration_error
+    - maximum_calibration_error
+    - brier_score
+
+top_k_values: [1, 3, 5]
+
+# Comparison models
+models_to_compare:
+  - majority_baseline
+  - logistic_regression
+  - random_forest
+  - xgboost
+  - lstm
+  - transformer
+  - gnn
+  - temporal_gnn_fusion
+  - world_model
+
+# Report output
+output:
+  format: [json, markdown]
+  path: reports/experiments
+  include_confusion_matrix: true
+  include_roc_curves: true
+  include_calibration_curves: true

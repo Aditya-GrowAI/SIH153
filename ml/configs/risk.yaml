@@ -1,0 +1,55 @@
+# ============================================================
+# AEGIS-FORECAST — Risk Scoring Configuration
+# ============================================================
+
+# Risk level thresholds
+# Risk = f(attack_probability, forecast_confidence, severity, horizon, uncertainty)
+thresholds:
+  low:
+    min_score: 0.0
+    max_score: 0.25
+    color: "#22c55e"
+    description: "Normal operations. No immediate action required."
+
+  medium:
+    min_score: 0.25
+    max_score: 0.50
+    color: "#f59e0b"
+    description: "Elevated risk. Monitor and investigate if indicators persist."
+
+  high:
+    min_score: 0.50
+    max_score: 0.75
+    color: "#f97316"
+    description: "Significant risk. Active investigation recommended."
+
+  critical:
+    min_score: 0.75
+    max_score: 1.0
+    color: "#ef4444"
+    description: "Imminent or active threat. Immediate response required."
+
+# Weighting for composite risk score
+weights:
+  attack_probability: 0.35
+  forecast_confidence: 0.20
+  severity: 0.25
+  forecast_horizon: 0.10   # closer horizon = higher urgency
+  model_uncertainty: 0.10  # higher uncertainty = dampened risk
+
+# Attack stage severity mapping
+stage_severity:
+  NORMAL: 0.0
+  RECONNAISSANCE: 0.15
+  INITIAL_ACCESS: 0.40
+  EXECUTION: 0.55
+  PERSISTENCE: 0.50
+  PRIVILEGE_ESCALATION: 0.65
+  CREDENTIAL_ACCESS: 0.60
+  DISCOVERY: 0.30
+  LATERAL_MOVEMENT: 0.70
+  COMMAND_AND_CONTROL: 0.80
+  COLLECTION: 0.75
+  EXFILTRATION: 0.90
+  IMPACT: 1.0
+  UNKNOWN: 0.20

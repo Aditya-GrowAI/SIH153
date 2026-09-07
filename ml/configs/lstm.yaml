@@ -1,0 +1,37 @@
+# ============================================================
+# AEGIS-FORECAST — LSTM Configuration
+# ============================================================
+
+model:
+  name: lstm_forecaster
+  type: lstm
+
+architecture:
+  input_size: null       # set at runtime from feature count
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.3
+  bidirectional: false   # false for forecasting to avoid temporal leakage
+  output_size: null      # set at runtime from number of attack states
+
+training:
+  epochs: 100
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: adam
+  scheduler:
+    type: reduce_on_plateau
+    patience: 5
+    factor: 0.5
+  early_stopping:
+    patience: 10
+    min_delta: 0.001
+  gradient_clip: 1.0
+
+data:
+  lookback_windows: 10
+  forecast_horizon: 1   # single-step initially; increase for multi-step
+
+seed: 42
+device: auto

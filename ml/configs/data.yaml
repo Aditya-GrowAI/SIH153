@@ -1,0 +1,73 @@
+# ============================================================
+# AEGIS-FORECAST — Data Configuration
+# ============================================================
+
+# Base paths (relative to project root; overridable via .env)
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  features: data/features
+  forecasts: data/forecasts
+
+# Supported datasets and their expected locations
+datasets:
+  ctu13:
+    name: CTU-13
+    description: CTU University botnet traffic captures (13 scenarios)
+    path: data/raw/ctu13
+    file_pattern: "*.binetflow"
+    separator: ","
+    encoding: utf-8
+    scenarios: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+  unsw_nb15:
+    name: UNSW-NB15
+    description: UNSW network intrusion dataset (9 attack categories)
+    path: data/raw/unsw_nb15
+    file_pattern: "UNSW-NB15_*.csv"
+    separator: ","
+    encoding: utf-8
+
+  ctu_sme:
+    name: CTU-SME-11
+    description: CTU enterprise-like network traffic dataset
+    path: data/raw/ctu_sme
+    file_pattern: "*.csv"
+    separator: ","
+    encoding: utf-8
+
+# Normalized schema column names
+schema:
+  columns:
+    - timestamp
+    - src_ip
+    - dst_ip
+    - src_port
+    - dst_port
+    - protocol
+    - duration
+    - packets
+    - bytes
+    - flow_rate
+    - packet_rate
+    - connection_state
+    - label
+    - scenario
+    - attack_category
+    - attack_stage
+
+# Temporal windowing defaults
+windowing:
+  window_size_seconds: 60
+  lookback_windows: 10
+  forecast_horizon: 3
+  stride: 1
+
+# Data splitting strategy
+splitting:
+  strategy: scenario_chronological   # scenario_based | chronological | scenario_chronological
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42

@@ -1,0 +1,70 @@
+# ============================================================
+# AEGIS-FORECAST — Feature Engineering Configuration
+# ============================================================
+
+# Feature families to compute
+feature_families:
+  flow:
+    enabled: true
+    features:
+      - packet_count
+      - byte_count
+      - duration
+      - packet_rate
+      - byte_rate
+
+  connection:
+    enabled: true
+    features:
+      - unique_destinations
+      - unique_ports
+      - connection_frequency
+      - failed_connections
+      - successful_connections
+
+  temporal:
+    enabled: true
+    features:
+      - rolling_mean
+      - rolling_std
+      - rate_of_change
+      - burstiness
+      - lag_features
+      - trend_features
+    rolling_window: 5
+    lag_steps: [1, 2, 3, 5]
+
+  host:
+    enabled: true
+    features:
+      - unique_sources
+      - unique_destinations
+      - source_entropy
+      - destination_entropy
+
+  protocol:
+    enabled: true
+    features:
+      - protocol_distribution
+      - port_distribution
+
+  graph:
+    enabled: false   # enabled in Phase 7+
+    features:
+      - degree
+      - in_degree
+      - out_degree
+      - weighted_degree
+      - neighbor_count
+      - communication_frequency
+
+# Normalization
+normalization:
+  method: standard   # standard | minmax | robust
+  fit_on_train_only: true
+
+# Feature selection
+selection:
+  enabled: false
+  method: mutual_information
+  top_k: 50

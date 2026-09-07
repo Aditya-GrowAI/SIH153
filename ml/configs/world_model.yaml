@@ -1,0 +1,47 @@
+# ============================================================
+# AEGIS-FORECAST — World Model Configuration
+# ============================================================
+
+model:
+  name: latent_world_model
+  type: world_model
+
+encoder:
+  temporal_hidden: 128
+  graph_hidden: 64
+  fusion: concatenation   # concatenation | attention
+  latent_dim: 64
+
+transition:
+  type: mlp              # mlp | gru
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.2
+
+decoder:
+  hidden_size: 128
+  output_size: null       # set at runtime (num attack states)
+
+training:
+  epochs: 150
+  batch_size: 32
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler:
+    type: cosine_annealing
+    T_max: 150
+  early_stopping:
+    patience: 15
+    min_delta: 0.0005
+
+forecasting:
+  max_horizon: 5
+  multi_step_strategy: autoregressive   # autoregressive | direct
+
+calibration:
+  method: temperature_scaling
+  temperature_init: 1.5
+
+seed: 42
+device: auto

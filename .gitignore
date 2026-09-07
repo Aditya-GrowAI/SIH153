@@ -1,0 +1,82 @@
+# ============================================================
+# AEGIS-FORECAST .gitignore
+# ============================================================
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.whl
+
+# ----- Virtual Environments -----
+venv/
+.venv/
+env/
+.env
+!.env.example
+
+# ----- IDE -----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ----- Jupyter -----
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ----- Data (large files, never commit) -----
+data/raw/**/*.csv
+data/raw/**/*.binetflow
+data/raw/**/*.pcap
+data/raw/**/*.parquet
+data/raw/**/*.zip
+data/raw/**/*.tar.gz
+data/raw/**/*.gz
+data/interim/
+data/processed/
+data/features/
+data/forecasts/
+!data/raw/README.md
+!data/raw/*/README.md
+
+# ----- Model artifacts -----
+models/**/*.pt
+models/**/*.pth
+models/**/*.onnx
+models/**/*.pkl
+models/**/*.joblib
+models/**/*.h5
+mlruns/
+
+# ----- Reports (keep structure, ignore generated content) -----
+reports/figures/*.png
+reports/figures/*.svg
+reports/figures/*.pdf
+reports/tables/*.csv
+reports/tables/*.json
+
+# ----- Node / Frontend -----
+node_modules/
+frontend/dist/
+frontend/build/
+frontend/.env
+*.tsbuildinfo
+
+# ----- Docker -----
+*.log
+docker-compose.override.yml
+
+# ----- OS -----
+.DS_Store
+Thumbs.db
+Desktop.ini
