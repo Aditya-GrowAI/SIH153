@@ -1,1 +1,3 @@
-"""Model inference and serving utilities."""
+from ml.inference.predictor import AegisPredictor
+
+__all__ = ["AegisPredictor"]

@@ -22,7 +22,7 @@ from typing import Optional
 import pandas as pd
 
 from ml.data.adapters.base import DatasetAdapter
-from ml.data.schema import DatasetMetadata
+from ml.data.schema import DatasetMetadata, compute_derived_fields, enforce_schema
 
 logger = logging.getLogger(__name__)
 
@@ -189,6 +189,8 @@ class UNSWNB15Adapter(DatasetAdapter):
         # attack_stage — set by AttackStateMapper later
         out["attack_stage"] = pd.NA
 
+        out = enforce_schema(out)
+        out = compute_derived_fields(out)
         return out
 
     # ── metadata ─────────────────────────────────────────────────────

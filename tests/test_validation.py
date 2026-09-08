@@ -67,7 +67,7 @@ class TestDataValidator:
         md_path = tmp_path / "report.md"
         report.to_markdown(md_path)
         assert md_path.exists()
-        content = md_path.read_text()
+        content = md_path.read_text(encoding="utf-8")
         assert "Data Quality Report" in content
 
     def test_empty_dataframe(self):
