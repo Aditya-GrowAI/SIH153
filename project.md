@@ -236,11 +236,12 @@ AEGIS-FORECAST is a **temporal network-state forecasting system** that learns ho
 
 | Deliverable | Status | File(s) |
 |-------------|:------:|---------|
-| Dashboard UI | ⏳ Pending | `frontend/` (not yet created) |
-| Real-time forecast visualization | ⏳ Pending | |
-| Attack trajectory timeline | ⏳ Pending | |
-| Risk gauge and alert panels | ⏳ Pending | |
+| Dashboard UI | ✅ | `frontend/` (React/Vite scaffolded) |
+| Real-time forecast visualization | ✅ | `frontend/src/components/overview/` |
+| Attack trajectory timeline | ✅ | `AttackProgression.tsx` |
+| Risk gauge and alert panels | ⚙️ In Progress | `HeroRiskPanel.tsx` done, alert drawer pending |
 | MITRE ATT&CK technique display | ⏳ Pending | |
+| Additional pages (Graph, Timeline, Models) | ⏳ Pending | |
 
 ---
 
@@ -456,7 +457,7 @@ aegis-forecast/
 | Risk Scoring Engine | ██████░░░░ 60% |
 | Inference & Model Serving | ██████████ 100% |
 | Backend FastAPI | ██████████ 100% |
-| Frontend SOC Dashboard | ░░░░░░░░░░ 0% |
+| Frontend SOC Dashboard | ████░░░░░░ 40% |
 | Final Evaluation & Demo | ░░░░░░░░░░ 0% |
 | **Overall Estimated** | **████░░░░░░ ~35–40%** |
 
