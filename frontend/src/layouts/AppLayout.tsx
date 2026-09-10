@@ -19,22 +19,31 @@ export function AppLayout() {
         e.preventDefault();
         setIsCommandPaletteOpen((open) => !open);
       }
+      if (e.key === 'b' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setSidebarCollapsed((c) => !c);
+      }
     };
     document.addEventListener('keydown', down);
     return () => document.removeEventListener('keydown', down);
   }, []);
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden">
+    <div className="flex flex-col h-screen w-screen overflow-hidden cyber-grid-bg transition-colors duration-200">
       <DemoBanner visible={isDemo} />
-      <TopHeader isDemo={isDemo} onAlertsClick={() => setIsAlertsOpen(!isAlertsOpen)} />
+      <TopHeader
+        isDemo={isDemo}
+        onAlertsClick={() => setIsAlertsOpen(!isAlertsOpen)}
+        sidebarCollapsed={sidebarCollapsed}
+        onToggleSidebar={() => setSidebarCollapsed((c) => !c)}
+      />
       <div className="flex flex-1 min-h-0">
         <Sidebar
           collapsed={sidebarCollapsed}
           onToggle={() => setSidebarCollapsed((c) => !c)}
         />
         <main
-          className="flex-1 overflow-y-auto overflow-x-hidden"
+          className="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-6 transition-colors duration-200"
           style={{ background: 'var(--color-slate-base)' }}
         >
           <Outlet />

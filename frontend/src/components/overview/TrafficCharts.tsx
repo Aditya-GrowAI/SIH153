@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import type { TrafficDataPoint } from '../../types';
-import { colors, chartDefaults } from '../../styles/tokens';
+import { Activity } from 'lucide-react';
 
 interface TrafficChartsProps {
   data: TrafficDataPoint[];
@@ -17,11 +17,11 @@ interface TrafficChartsProps {
 
 type ChartMetric = 'volume' | 'connections' | 'uniqueDestinations' | 'suspicious';
 
-const metrics: { key: ChartMetric; label: string; color: string }[] = [
-  { key: 'volume', label: 'Traffic volume', color: colors.info },
-  { key: 'connections', label: 'Connections', color: colors.textSecondary },
-  { key: 'uniqueDestinations', label: 'Unique destinations', color: colors.riskMedium },
-  { key: 'suspicious', label: 'Suspicious flows', color: colors.riskHigh },
+const metrics: { key: ChartMetric; label: string; color: string; gradientId: string }[] = [
+  { key: 'volume', label: 'Traffic Volume (KB/s)', color: '#00f2fe', gradientId: 'gradVolume' },
+  { key: 'connections', label: 'Active Flows', color: '#10b981', gradientId: 'gradConn' },
+  { key: 'uniqueDestinations', label: 'Unique Target Hosts', color: '#f59e0b', gradientId: 'gradDest' },
+  { key: 'suspicious', label: 'Anomalous Packets', color: '#f43f5e', gradientId: 'gradSusp' },
 ];
 
 const ranges = ['5m', '15m', '30m', '1h', '6h', '24h'] as const;
@@ -29,7 +29,6 @@ const ranges = ['5m', '15m', '30m', '1h', '6h', '24h'] as const;
 export function TrafficCharts({ data }: TrafficChartsProps) {
   const [range, setRange] = useState<string>('30m');
 
-  // Filter data based on range (simplified for mock — just slice)
   const rangeMinutes: Record<string, number> = {
     '5m': 5, '15m': 15, '30m': 30, '1h': 60, '6h': 360, '24h': 1440,
   };
@@ -37,22 +36,25 @@ export function TrafficCharts({ data }: TrafficChartsProps) {
   const visibleData = data.slice(-sliceCount);
 
   return (
-    <div>
-      {/* Range selector */}
-      <div className="flex items-center justify-between mb-2 px-1">
-        <span className="text-[12px] font-medium" style={{ color: 'var(--color-text-secondary)' }}>
-          Network activity
-        </span>
-        <div className="flex gap-0.5">
+    <div className="glass-panel p-4 rounded-lg transition-all duration-200">
+      {/* Range Selector Header */}
+      <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center gap-2">
+          <Activity size={15} style={{ color: 'var(--color-cyan-accent)' }} />
+          <span className="text-[12.5px] font-bold tracking-wide" style={{ color: 'var(--color-text-primary)' }}>
+            REAL-TIME TELEMETRY & NETWORK ACTIVITY
+          </span>
+        </div>
+        <div className="flex gap-1 p-0.5 rounded-md border" style={{ background: 'var(--color-slate-surface)', borderColor: 'var(--color-slate-border)' }}>
           {ranges.map((r) => (
             <button
               key={r}
               onClick={() => setRange(r)}
-              className="px-2 py-0.5 text-[10px] font-medium rounded transition-colors"
+              className="px-2 py-0.5 text-[10px] font-mono font-medium rounded transition-all"
               style={{
                 background: range === r ? 'var(--color-slate-raised)' : 'transparent',
-                color: range === r ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
-                border: range === r ? '1px solid var(--color-slate-border)' : '1px solid transparent',
+                color: range === r ? 'var(--color-now-accent)' : 'var(--color-text-muted)',
+                fontWeight: range === r ? 700 : 500,
               }}
             >
               {r}
@@ -61,58 +63,71 @@ export function TrafficCharts({ data }: TrafficChartsProps) {
         </div>
       </div>
 
-      {/* 2x2 chart grid — dense, quiet */}
-      <div className="grid grid-cols-2 gap-2">
-        {metrics.map(({ key, label, color }) => (
+      {/* 2x2 Glowing Chart Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {metrics.map(({ key, label, color, gradientId }) => (
           <div
             key={key}
-            className="p-2 rounded-sm"
-            style={{ background: 'var(--color-slate-surface)' }}
+            className="p-3 rounded-md border transition-all"
+            style={{
+              background: 'var(--color-slate-surface)',
+              borderColor: 'var(--color-slate-border)',
+            }}
           >
-            <span className="text-[10px]" style={{ color: 'var(--color-text-muted)' }}>
-              {label}
-            </span>
-            <div style={{ height: 72 }}>
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-[11px] font-medium" style={{ color: 'var(--color-text-secondary)' }}>
+                {label}
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
+            </div>
+
+            <div style={{ height: 80 }}>
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={visibleData} margin={{ top: 4, right: 4, bottom: 0, left: -20 }}>
+                <AreaChart data={visibleData} margin={{ top: 4, right: 4, bottom: 0, left: -22 }}>
+                  <defs>
+                    <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor={color} stopOpacity={0.4} />
+                      <stop offset="95%" stopColor={color} stopOpacity={0.0} />
+                    </linearGradient>
+                  </defs>
                   <CartesianGrid
-                    stroke={chartDefaults.gridStroke}
+                    stroke="var(--color-slate-border)"
                     strokeDasharray="2 4"
                     vertical={false}
                   />
                   <XAxis
                     dataKey="time"
-                    tick={{ fontSize: 9, fill: chartDefaults.axisTickFill }}
-                    axisLine={{ stroke: chartDefaults.axisStroke }}
+                    tick={{ fontSize: 9, fill: 'var(--color-text-muted)' }}
+                    axisLine={{ stroke: 'var(--color-slate-border)' }}
                     tickLine={false}
                     interval="preserveStartEnd"
                   />
                   <YAxis
-                    tick={{ fontSize: 9, fill: chartDefaults.axisTickFill }}
+                    tick={{ fontSize: 9, fill: 'var(--color-text-muted)' }}
                     axisLine={false}
                     tickLine={false}
-                    width={30}
+                    width={32}
                   />
                   <Tooltip
                     contentStyle={{
-                      background: chartDefaults.tooltipBg,
-                      border: `1px solid ${chartDefaults.tooltipBorder}`,
-                      borderRadius: 4,
+                      background: 'var(--color-slate-raised)',
+                      border: '1px solid var(--color-slate-border)',
+                      borderRadius: 6,
                       fontSize: 11,
-                      color: chartDefaults.tooltipText,
+                      color: 'var(--color-text-primary)',
+                      boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
                     }}
-                    itemStyle={{ color: chartDefaults.tooltipText }}
-                    labelStyle={{ color: colors.textMuted, fontSize: 10 }}
+                    itemStyle={{ color: 'var(--color-text-primary)' }}
+                    labelStyle={{ color: 'var(--color-text-muted)', fontSize: 10, fontWeight: 600 }}
                   />
                   <Area
                     type="monotone"
                     dataKey={key}
                     stroke={color}
-                    fill={color}
-                    fillOpacity={0.08}
-                    strokeWidth={1.5}
+                    fill={`url(#${gradientId})`}
+                    strokeWidth={1.8}
                     dot={false}
-                    activeDot={{ r: 2, strokeWidth: 0 }}
+                    activeDot={{ r: 3, strokeWidth: 0, fill: color }}
                   />
                 </AreaChart>
               </ResponsiveContainer>

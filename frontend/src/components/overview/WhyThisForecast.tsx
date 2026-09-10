@@ -1,79 +1,77 @@
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Network,
-  Radio,
-  Waypoints,
-  TriangleAlert,
-} from 'lucide-react';
+import { BrainCircuit, SlidersHorizontal, Zap } from 'lucide-react';
 import type { EvidenceItem } from '../../types';
-import { riskColors } from '../../styles/tokens';
 
 interface WhyThisForecastProps {
   evidence: EvidenceItem[];
 }
 
-const signalIcons: Record<string, React.ComponentType<{ size?: number }>> = {
-  traffic: ArrowUpRight,
-  connection: Waypoints,
-  port: Radio,
-  relationship: Network,
-  frequency: ArrowRight,
-  anomaly: TriangleAlert,
-};
-
 export function WhyThisForecast({ evidence }: WhyThisForecastProps) {
-  // Already sorted by impactScore descending
   const sorted = [...evidence].sort((a, b) => b.impactScore - a.impactScore);
 
   return (
-    <div
-      className="p-4 rounded-sm"
-      style={{ background: 'var(--color-slate-surface)' }}
-    >
-      <h3 className="text-[13px] font-medium mb-3" style={{ color: 'var(--color-text-secondary)' }}>
-        Why this forecast?
-      </h3>
+    <div className="glass-panel p-4 rounded-lg transition-all">
+      <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center gap-2">
+          <BrainCircuit size={15} style={{ color: 'var(--color-cyan-accent)' }} />
+          <div>
+            <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#5d8192] block">
+              MODEL EXPLAINABILITY / SHAP ATTRIBUTION
+            </span>
+            <h2 className="text-[14px] font-bold text-[#d9edf4] mt-0.5">
+              Top contributing features & signals
+            </h2>
+          </div>
+        </div>
+        <SlidersHorizontal size={15} className="text-slate-400" />
+      </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="space-y-3 mt-4">
         {sorted.map((item) => {
-          const Icon = signalIcons[item.signalType] || ArrowRight;
-          const barColor = item.impact === 'high'
-            ? riskColors.high
-            : item.impact === 'medium'
-              ? riskColors.medium
-              : riskColors.low;
+          const tone =
+            item.impact === 'high' ? 'crimson' : item.impact === 'medium' ? 'amber' : 'cyan';
+
+          const toneColor =
+            tone === 'crimson' ? '#ff5b66' : tone === 'amber' ? '#ffb15e' : '#00f2fe';
 
           return (
-            <div key={item.id} className="flex items-start gap-2">
-              {/* Signal icon */}
-              <span className="mt-0.5 shrink-0" style={{ color: barColor }}>
-                <Icon size={13} />
-              </span>
+            <div key={item.id} className="flex flex-col gap-1">
+              <div className="flex items-center justify-between text-[11.5px]">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="w-5 h-5 rounded flex items-center justify-center shrink-0"
+                    style={{
+                      background: `${toneColor}18`,
+                      color: toneColor,
+                    }}
+                  >
+                    <Zap size={11} />
+                  </span>
+                  <span className="font-medium" style={{ color: 'var(--color-text-primary)' }}>
+                    {item.description}
+                  </span>
+                </div>
 
-              {/* Description + bar */}
-              <div className="flex-1 min-w-0">
-                <p className="text-[12px] leading-snug mb-1" style={{ color: 'var(--color-text-secondary)' }}>
-                  {item.description}
-                </p>
-                {/* Impact bar — length carries the ranking */}
-                <div
-                  className="h-[3px] rounded-full"
+                <small
+                  className="font-mono font-bold uppercase text-[9.5px]"
+                  style={{ color: toneColor }}
+                >
+                  {item.impact}
+                </small>
+              </div>
+
+              <div
+                className="w-full h-1 bg-[#1b3441] rounded-full overflow-hidden ml-7"
+                style={{ width: 'calc(100% - 28px)' }}
+              >
+                <span
+                  className="block h-full transition-all duration-500 rounded-full"
                   style={{
                     width: `${item.impactScore}%`,
-                    background: barColor,
-                    opacity: 0.7,
+                    background: toneColor,
+                    boxShadow: `0 0 8px ${toneColor}88`,
                   }}
                 />
               </div>
-
-              {/* Impact label */}
-              <span
-                className="text-[10px] mt-0.5 shrink-0"
-                style={{ color: 'var(--color-text-muted)' }}
-              >
-                {item.impact}
-              </span>
             </div>
           );
         })}

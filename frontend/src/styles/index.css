@@ -1,38 +1,120 @@
 /* ─────────────────────────────────────────────────
-   AEGIS-FORECAST — Design Tokens & Base Styles
-   ATC radar-room aesthetic: dense, quiet, restrained
+   NETSENTINEL AI — SOC Design System & Core Styles
+   Transferred from D:\5CN\sih_ui_desgin\net-sentinel-ai
    ───────────────────────────────────────────────── */
 
 @import "tailwindcss";
 
-/* ── Custom properties (the 6-color budget) ─────── */
-@theme {
-  --color-slate-base: #1a1d23;
-  --color-slate-surface: #22262e;
-  --color-slate-raised: #282d36;
-  --color-slate-border: #2e333d;
-  --color-text-primary: #e2e4e9;
-  --color-text-secondary: #a8adb8;
-  --color-text-muted: #7a808c;
+:root,
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --background: #080b11;
+  --foreground: #dbe7f0;
+  --card: #0d1520;
+  --card-foreground: #dbe7f0;
+  --border: #1e3343;
+  --muted-foreground: #718596;
+  --primary: #00f2fe;
+  --primary-foreground: #061016;
+  --radius: 0.25rem;
 
-  /* Risk ramp — single hue family (warm red), varied lightness/saturation */
-  --color-risk-normal: hsl(210, 15%, 55%);
-  --color-risk-low: hsl(200, 30%, 50%);
-  --color-risk-medium: hsl(30, 65%, 55%);
-  --color-risk-high: hsl(10, 70%, 55%);
-  --color-risk-critical: hsl(4, 78%, 52%);
+  --color-slate-base: #080b11;
+  --color-slate-surface: #0d1520;
+  --color-slate-raised: #131e2b;
+  --color-slate-border: #1e3343;
+  --color-slate-hover: #182736;
 
-  /* Observed/predicted treatments — same hue, different treatment */
-  --color-observed: #a8adb8;
-  --color-predicted: #7a808c;
-  --color-now-accent: hsl(45, 85%, 60%);
+  --color-text-primary: #ecf8fc;
+  --color-text-secondary: #91adba;
+  --color-text-muted: #5d7688;
+
+  /* Risk ramp */
+  --color-risk-normal: #00f2fe;
+  --color-risk-low: #00dca0;
+  --color-risk-medium: #ff9900;
+  --color-risk-high: #ff5a35;
+  --color-risk-critical: #ff3366;
+
+  /* Treatments & cyber accents */
+  --color-observed: #718797;
+  --color-predicted: #ff9900;
+  --color-now-accent: #00f2fe;
+  --color-cyan-accent: #00f2fe;
+  --color-crimson-accent: #ff3366;
+  --color-amber-accent: #ff9900;
+  --color-emerald-accent: #00ff9d;
+
+  --color-cyan-glow: rgba(0, 242, 254, 0.4);
+  --color-crimson-glow: rgba(255, 51, 102, 0.4);
+  --color-amber-glow: rgba(255, 153, 0, 0.4);
 
   /* Functional */
-  --color-success: hsl(160, 45%, 45%);
-  --color-info: hsl(210, 40%, 55%);
+  --color-success: #00ff9d;
+  --color-info: #00f2fe;
+  --color-warning: #ff9900;
+  --color-danger: #ff3366;
+
+  /* Glass & glow */
+  --glass-bg: linear-gradient(135deg, rgba(17, 30, 42, 0.85), rgba(8, 16, 25, 0.8));
+  --glass-border: rgba(0, 242, 254, 0.18);
+  --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), inset 0 1px rgba(255, 255, 255, 0.035);
+  --header-bg: rgba(8, 13, 20, 0.94);
+  --grid-pattern: linear-gradient(rgba(0, 242, 254, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.02) 1px, transparent 1px);
 }
 
-/* ── Base reset & body ──────────────────────────── */
+[data-theme="light"],
+.light {
+  color-scheme: light;
+  --background: #f4f7fb;
+  --foreground: #0d1520;
+  --card: #ffffff;
+  --card-foreground: #0d1520;
+  --border: #d0dbe5;
+  --muted-foreground: #5a7184;
+  --primary: #0098a6;
+  --primary-foreground: #ffffff;
+  --radius: 0.25rem;
+
+  --color-slate-base: #f4f7fb;
+  --color-slate-surface: #ffffff;
+  --color-slate-raised: #ebf1f7;
+  --color-slate-border: #d0dbe5;
+  --color-slate-hover: #e2ecf5;
+
+  --color-text-primary: #081119;
+  --color-text-secondary: #334e68;
+  --color-text-muted: #627d98;
+
+  --color-risk-normal: #0284c7;
+  --color-risk-low: #059669;
+  --color-risk-medium: #d97706;
+  --color-risk-high: #e11d48;
+  --color-risk-critical: #be123c;
+
+  --color-observed: #486581;
+  --color-predicted: #d97706;
+  --color-now-accent: #0098a6;
+  --color-cyan-accent: #0098a6;
+  --color-crimson-accent: #e11d48;
+  --color-amber-accent: #d97706;
+  --color-emerald-accent: #059669;
+
+  --color-success: #059669;
+  --color-info: #0284c7;
+  --color-warning: #d97706;
+  --color-danger: #e11d48;
+
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(0, 152, 166, 0.2);
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --header-bg: rgba(255, 255, 255, 0.96);
+  --grid-pattern: linear-gradient(rgba(0, 152, 166, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 152, 166, 0.03) 1px, transparent 1px);
+}
+
+/* ── Base reset & scanline shell ──────────────── */
 *,
 *::before,
 *::after {
@@ -45,14 +127,16 @@ html {
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: var(--background);
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: var(--color-slate-base);
-  color: var(--color-text-primary);
+  font-family: Arial, system-ui, -apple-system, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
   line-height: 1.5;
   overflow: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 #root {
@@ -61,51 +145,185 @@ body {
   overflow: hidden;
 }
 
-/* ── Typography scale ───────────────────────────── */
-.text-display {
-  font-size: 2.25rem;
+/* ── SOC Grid & Scanline Background ─────────────── */
+.soc-shell {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 12px;
+  background-image: var(--grid-pattern);
+  background-size: 32px 32px;
+  position: relative;
+}
+
+.soc-shell:before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% -20%, rgba(0, 242, 254, 0.1), transparent 50%),
+    repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(255, 255, 255, 0.012) 4px);
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+/* ── Glass Panel ────────────────────────────────── */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ── Topbar & Brand Styles ──────────────────────── */
+.topbar {
+  height: 50px;
+  border-bottom: 1px solid var(--border);
+  background: var(--header-bg);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 20px;
+  position: relative;
+  z-index: 20;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 5px var(--primary));
+}
+
+.brand-name {
+  color: #eefbff;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.12em;
 }
 
-.text-headline {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+.brand-name b {
+  color: var(--primary);
 }
 
-.text-subhead {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.4;
+.brand-subtitle {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  margin-top: 1px;
 }
 
-.text-body {
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.5;
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  justify-content: center;
 }
 
-.text-caption {
-  font-size: 0.75rem;
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--color-text-muted);
+.status-pill {
+  color: #00dca0;
+  background: rgba(0, 255, 157, 0.08);
+  border: 1px solid rgba(0, 255, 157, 0.25);
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-family: monospace;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
 }
 
-/* Monospace — ONLY for IPs, technique IDs, timestamps */
+.status-pill.live-pill {
+  color: var(--primary);
+  background: rgba(0, 242, 254, 0.08);
+  border-color: rgba(0, 242, 254, 0.24);
+}
+
+.status-pill i,
+.updated-label i,
+.origin-name i,
+.cyan-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #00ff9d;
+  margin-right: 5px;
+  box-shadow: 0 0 8px #00ff9d;
+}
+
+.status-pill.live-pill i {
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.model-label {
+  color: #668092;
+  font-family: monospace;
+  font-size: 10.5px;
+}
+
+/* ── Animations ─────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  50% { filter: drop-shadow(0 0 17px #ff3366); }
+}
+
+@keyframes radar {
+  50% { opacity: 0.55; transform: scale(1.06); }
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -18; }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -160; }
+}
+
+.spin-once {
+  animation: spin 0.6s ease;
+}
+
+.pulse-dot {
+  animation: radar 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ── Typography & Elements ──────────────────────── */
 .text-tabular {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
-  font-size: 0.8125rem;
+  font-family: 'Geist Mono', Consolas, 'Fira Code', monospace;
   font-feature-settings: 'tnum' 1;
 }
 
-/* ── Scrollbar styling ──────────────────────────── */
+.mono {
+  font-family: monospace;
+}
+
+.cyan-text {
+  color: var(--primary);
+}
+
+.green-text {
+  color: #00ff9d !important;
+}
+
+/* ── Scrollbars ─────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -113,50 +331,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-slate-border);
-  border-radius: 3px;
+  background: var(--border);
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
-}
-
-/* ── Focus styles ───────────────────────────────── */
-:focus-visible {
-  outline: 2px solid var(--color-now-accent);
-  outline-offset: 2px;
-}
-
-/* ── Reduced motion ─────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ── Utility: dashed predicted treatment ────────── */
-.treatment-predicted {
-  opacity: 0.7;
-  border-style: dashed;
-}
-
-.treatment-observed {
-  opacity: 1;
-  border-style: solid;
-}
-
-/* ── Skeleton loading animation ─────────────────── */
-@keyframes skeleton-pulse {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.15; }
-}
-
-.skeleton {
-  background: var(--color-slate-border);
-  animation: skeleton-pulse 1.8s ease-in-out infinite;
-  border-radius: 4px;
+  background: var(--muted-foreground);
 }
